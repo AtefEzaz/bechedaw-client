@@ -49,6 +49,7 @@ export default function AuthForm({ register }: { register?: boolean }) {
             <input type="file" accept="image/*" className="text-sm font-normal min-w-0" onChange={async (e) => { const file = e.target.files?.[0]; if (file) shrink(file).then(setPhoto).catch(() => setMsg("That image could not be read.")); }} /></span></label>}
         {msg && <p role="alert" className="rounded-lg bg-red-50 text-red-800 p-3 text-sm">{msg}</p>}
         <button disabled={busy} className="btn w-full">{busy ? "Please wait" : register ? "Create account" : "Log in"}</button>
+        <button type="button" className="field w-full font-bold" onClick={async () => { const { error } = await authClient.signIn.social({ provider: "google", callbackURL: "/dashboard" }); if (error) setMsg(error.message || "Google login failed."); }}>Continue with Google</button>
         <p className="text-sm text-center">{register ? "Already registered?" : "New here?"} <Link href={register ? "/login" : "/register"} className="underline font-semibold">{register ? "Log in" : "Create an account"}</Link></p>
       </form>
     </div>

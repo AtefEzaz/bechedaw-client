@@ -3,6 +3,7 @@ import { Eye, ImageIcon, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import { api, Listing } from "../../../lib/api";
 import Buy from "../../components/Buy";
 import AskButton from "../../components/AskButton";
+import { SaveAndReviews } from "../../components/Extras";
 
 export default async function Details({ params }: { params: Promise<{ id: string }> }) {
   const l = await api<Listing>(`/listings/${(await params).id}`);
@@ -20,6 +21,7 @@ export default async function Details({ params }: { params: Promise<{ id: string
         <p>{l.description}</p>
         <AskButton prompt={`Tell me about the listing "${l.title}" and what I should check before buying it.`} className="btn bg-tag! text-ink!"><Sparkles className="size-4" />Ask AI about this item</AskButton>
         <div className="card p-5 space-y-3"><p className="flex gap-2 font-bold"><ShieldCheck className="size-5 text-leaf" />Pay through checkout, not by direct transfer</p><Buy id={l._id} /></div>
+        <SaveAndReviews id={l._id} />
       </div>
     </div>
   );

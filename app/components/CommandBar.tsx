@@ -22,7 +22,6 @@ export default function CommandBar() {
   }
   const row = "flex w-full items-center gap-3 rounded-xl p-3 text-left font-semibold hover:bg-paper";
   return (<>
-    <button onClick={() => ref.current?.showModal()} className="field fixed bottom-4 left-4 z-30 flex items-center gap-2 text-sm font-bold shadow-lg"><Search className="size-4" />Quick search<kbd className="hidden sm:inline rounded bg-paper px-2 text-xs">Ctrl K</kbd></button>
     <dialog ref={ref} aria-label="Quick search" onClick={(e) => e.target === ref.current && ref.current?.close()} className="mx-auto mt-24 w-[min(36rem,92vw)] rounded-3xl p-0 text-ink shadow-2xl backdrop:bg-ink/60 backdrop:backdrop-blur-sm">
       <form onSubmit={(e) => { e.preventDefault(); run(true); }} className="p-4">
         <input autoFocus value={q} maxLength={500} onChange={(e) => setQ(e.target.value)} placeholder="What are you looking for?" aria-label="What are you looking for?" className="field w-full text-lg" />

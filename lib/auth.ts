@@ -8,6 +8,7 @@ const db = new MongoClient(process.env.MONGODB_URI!).db("bechedaw");
 export const auth = betterAuth({
   database: mongodbAdapter(db),
   emailAndPassword: { enabled: true, minPasswordLength: 6 },
+  socialProviders: { google: { clientId: process.env.GOOGLE_CLIENT_ID!, clientSecret: process.env.GOOGLE_CLIENT_SECRET! } },
   user: { modelName: "users", additionalFields: {
     role: { type: "string", input: false, required: false },
     sellerStatus: { type: "string", input: false, required: false },

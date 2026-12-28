@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { call } from "../../lib/auth-client";
-type Product = { _id: string; title: string; description: string; price: number; category: string; condition: string; location: string; images: string[]; status: string };
+type Product = { _id: string; title: string; description: string; price: number; category: string; condition: string; location: string; images: string[]; status: string; isFeatured?: boolean };
 
 async function resize(file: File) {
   const img = await createImageBitmap(file);
@@ -61,6 +61,7 @@ export default function Listings() {
         <div key={p._id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-ink/10 bg-white p-3">
           {p.images[0] && <img src={p.images[0]} alt="" loading="lazy" className="size-16 rounded-xl object-cover" />}
           <div className="min-w-0 flex-1"><b>{p.title}</b><p className="text-sm text-ink/60">৳ {p.price}, {p.status}</p></div>
+          {p.status === "active" && <button className="field font-semibold" onClick={() => run(async () => { await call(`/manage/${p._id}/feature`, "PATCH"); await load(); }, "Featured setting saved")}>{p.isFeatured ? "Unfeature" : "Feature"}</button>}
           <button className="field font-semibold" onClick={() => { open(p); scrollTo({ top: 0, behavior: "smooth" }); }}>Edit</button>
           <button className="field font-semibold text-red-700" onClick={() => confirm(`Delete ${p.title}?`) && run(async () => { await call(`/manage/${p._id}`, "DELETE"); await load(); }, "Product deleted")}>Delete</button>
         </div>))}
