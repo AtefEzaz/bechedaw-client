@@ -146,12 +146,12 @@ export default function AuthForm({ register }: { register?: boolean }) {
                   className="size-12 rounded-full"
                 />
               )}
+
               <input
                 type="file"
                 accept="image/*"
-                aria-label="Product photo"
-                className="field w-full cursor-pointer file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-gray-100 file:px-3 file:py-1 file:font-semibold"
-                onChange={(e) => {
+                className="field w-full min-w-0 cursor-pointer text-sm font-normal file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-gray-100 file:px-3 file:py-1 file:font-semibold"
+                onChange={async (e) => {
                   const file = e.target.files?.[0];
                   if (file)
                     shrink(file)
