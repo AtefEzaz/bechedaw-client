@@ -5,8 +5,8 @@ import { Mail, MapPin, Phone } from "lucide-react";
 
 // Replace these with your real contact details and social pages.
 const contact = {
-  email: "support@example.com",
-  phone: "+880 1XXX-XXXXXX",
+  email: "support@bechedaw.com",
+  phone: "+880 1772-839263",
   address: "Bashundhara R/A, Dhaka",
 };
 const social = [
